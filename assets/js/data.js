@@ -28,7 +28,7 @@ window.PP_DATA = {
     founderQuote: "Talent is everywhere in India. Our work is to give it a stage worthy of it — and to make sure every person who walks our ramp leaves richer in confidence, craft and opportunity.",
     founderQuoteSample: true,
     creditName: "Alfa Solution",
-    creditUrl: "#",                // Alfa Solution website or Instagram link
+    creditUrl: "https://www.alfasolution.net/",                // Alfa Solution website or Instagram link
     siteUrl: "https://www.plousiosproduction.com",
     heroVideo: "",                 // optional: path to an .mp4 runway clip (e.g. assets/video/hero.mp4)
     imageMode: "pexels",           // "pexels" (hotlinked) or "local" (after running tools/fetch-images.sh)
