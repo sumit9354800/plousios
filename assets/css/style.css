@@ -3,7 +3,7 @@
    PICTURE: full-bleed editorial photography, tall portrait crops, the runway as hero.
    COLOUR & TYPE: matte black #0B0B0B, ivory #F7F3EC, champagne gold #C9A86A; Cormorant Garamond + Inter.
    LAYOUT: mobile-first single column, widening to 2–4 column editorial grids; full-width bands. */
-:root{--blk:#0B0B0B;--blk2:#141311;--ivy:#F7F3EC;--ivy2:#EDE6DA;--gold:#C9A86A;--gold2:#E2C98F;--ink:#1b1a18;--mut:#6f6a62;--mutd:#a39d92;--line:rgba(201,168,106,.35);
+:root{--blk:#0A0A0A;--blk2:#131211;--ivy:#FBFAF7;--ivy2:#F2EEE7;--gold:#CFA352;--gold2:#F0CF88;--ink:#1b1a18;--mut:#6f6a62;--mutd:#a39d92;--line:rgba(201,168,106,.35);
 --serif:"Cormorant Garamond","Playfair Display",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--max:1240px;--r:2px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
@@ -403,3 +403,38 @@ body.leaving #main,body.leaving .ftr{opacity:0;transform:translateY(-8px);transi
 .ph.sq.noimg .art,.ig .ph.noimg .art{font-size:90px}
 .mcard .ph.noimg::before{opacity:0}
 @media (prefers-reduced-motion:reduce){.beams i,.bigm .track,#main{animation:none!important}}
+
+/* ---------- v3: real logo, services, join ---------- */
+.lg{display:flex;align-items:center;gap:12px}
+.lg img{width:auto;filter:drop-shadow(0 0 10px rgba(207,163,82,.25));transition:height .4s}
+.hdr.solid .lg img{height:44px!important}
+.wm b{display:block;font:500 19px/1 var(--serif);letter-spacing:.24em;color:var(--ivy)}
+.wm small{display:block;margin-top:6px;font:500 8.5px/1 var(--sans);letter-spacing:.5em;color:var(--gold)}
+@media(max-width:380px){.wm b{font-size:16px;letter-spacing:.18em}}
+.igb{width:40px;height:40px;display:none;place-items:center;border-radius:50%;border:1px solid rgba(247,243,236,.35)}
+.igb svg{width:18px;height:18px}.igb:hover{border-color:var(--gold);color:var(--gold)}
+@media(min-width:640px){.igb{display:grid}}
+#loader{flex-direction:column;gap:26px}
+#loader .ll{width:min(230px,58vw);height:auto;opacity:0;transform:scale(.9);filter:drop-shadow(0 0 34px rgba(207,163,82,.5));animation:llin 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+#loader .lbar{display:block;width:120px;height:1px;background:var(--gold);transform:scaleX(0);animation:bar 1s .6s forwards}
+@keyframes llin{to{opacity:1;transform:none}}
+.flogo{height:170px;width:auto;filter:drop-shadow(0 0 24px rgba(207,163,82,.25))}
+.hero-emb{position:absolute;right:max(4vw,18px);top:52%;width:min(34vw,470px);height:auto;transform:translateY(-50%);filter:drop-shadow(0 0 50px rgba(207,163,82,.35));animation:float 9s ease-in-out infinite;z-index:-1;display:none}
+@keyframes float{0%,100%{transform:translateY(-50%)}50%{transform:translateY(-53%)}}
+.hero-emb-m{width:96px;height:auto;margin-bottom:22px;filter:drop-shadow(0 0 22px rgba(207,163,82,.45))}
+@media(min-width:900px){.hero-emb{display:block}.hero-emb-m{display:none}.hero h1{max-width:11ch}.hero .lead{max-width:46ch}}
+.svc2{display:block;background:var(--ivy);border:1px solid var(--line);transition:transform .5s,box-shadow .5s}
+.svc2:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(10,10,10,.45)}
+.svc2 .ph{margin:0}
+.sv2t{padding:22px 22px 26px}.sv2t h3{margin-bottom:8px}.sv2t p{color:var(--mut);font-size:15px}
+.ticks.big{gap:18px}.ticks.big li{font-size:16.5px;line-height:1.55}.ticks b{color:var(--gold2);font-weight:500}
+.ivy-sec .ticks b,.band:not(.dark) .ticks b{color:inherit;font-weight:600}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:clamp(14px,2vw,24px);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.steps li{border-top:1px solid var(--gold);padding-top:18px}
+.steps b{display:block;font:italic 400 52px/1 var(--serif);color:var(--gold);margin-bottom:10px}
+.steps p{font-size:15px}
+.fld label.chk{display:flex;gap:12px;align-items:flex-start;font:400 14.5px/1.5 var(--sans);letter-spacing:0;text-transform:none;cursor:pointer}
+.fld label.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--gold)}
+.founder-ph{background:radial-gradient(70% 60% at 50% 40%,#2a2117,#0a0a0a 75%)}
+.chips a.chip{white-space:nowrap}

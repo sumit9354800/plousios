@@ -1,4 +1,4 @@
-/* Ploúsios admin — edits site content in the browser, then exports data.js */
+/* Piousios admin — edits site content in the browser, then exports data.js */
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -10,7 +10,7 @@ const IMGKEYS = ['cover','photo','poster','img','founderPhoto','logo'], ARRIMG =
 const LONG = ['body','bio','blurb','quote','excerpt','a','text','founderQuote','meaning','bio'];
 const thumb = v => !v ? '' : /^\d+$/.test(String(v)) ? `https://images.pexels.com/photos/${v}/pexels-photo-${v}.jpeg?auto=compress&cs=tinysrgb&w=120` : String(v);
 const SECTIONS = [
-  ['checklist','Launch checklist'],['config','Brand & contact'],['stats','Stats counter'],['models','Models'],['designers','Designers'],['events','Events'],['jobs','Jobs'],['castings','Castings'],
+  ['checklist','Launch checklist'],['config','Brand & contact'],['services','Services'],['stats','Stats counter'],['models','Models'],['designers','Designers'],['events','Events'],['jobs','Jobs'],['castings','Castings'],
   ['gallery','Gallery'],['videos','Videos'],['testimonials','Testimonials'],['partners','Partners'],['team','Team'],['timeline','Timeline'],['posts','Blog'],['faqs','FAQ'],['export','Publish / export']];
 const TITLE = x => x.name || x.title || x.role || x.q || x.label || x.year || (x.img ? `Photo ${x.img} · ${x.cat}` : '') || 'Untitled';
 let cur = 'checklist', editing = null;
@@ -21,12 +21,12 @@ function save(msg = 'Saved — open the site in this browser to preview') { try 
 function gate() {
   let ok = false; try { ok = sessionStorage.getItem('pp_admin') === '1'; } catch (e) {}
   if (ok) return shell();
-  $('#app').innerHTML = `<div class="gate"><form id="g"><svg viewBox="0 0 48 48" width="56"><circle cx="24" cy="24" r="21" fill="none" stroke="#C9A86A"/><text x="24" y="33" text-anchor="middle" font-family="Georgia" font-size="25" font-style="italic" fill="#C9A86A">P</text></svg><h2 style="font-size:34px">Ploúsios admin</h2><div class="fld dark"><label for="pc">Passcode</label><input id="pc" type="password" autocomplete="current-password" style="background:#151412;color:#fff;border-color:#333"></div><button class="btn">Enter</button><p class="note" style="color:#a39d92">Default passcode is set in data.js → config.adminPasscode.</p></form></div>`;
+  $('#app').innerHTML = `<div class="gate"><form id="g"><img src="assets/img/logo-140.webp" alt="" style="height:110px;justify-self:center"><h2 style="font-size:34px">Piousios admin</h2><div class="fld dark"><label for="pc">Passcode</label><input id="pc" type="password" autocomplete="current-password" style="background:#151412;color:#fff;border-color:#333"></div><button class="btn">Enter</button><p class="note" style="color:#a39d92">Default passcode is set in data.js → config.adminPasscode.</p></form></div>`;
   $('#g').addEventListener('submit', e => { e.preventDefault(); if ($('#pc').value === D.config.adminPasscode) { try { sessionStorage.setItem('pp_admin', '1'); } catch (x) {} shell(); } else toast('Wrong passcode'); });
 }
 
 function shell() {
-  $('#app').innerHTML = `<div class="ad"><nav class="side"><a class="brand" href="index.html" style="font:italic 26px var(--serif);color:var(--gold)">Ploúsios · admin</a>${SECTIONS.map(([k,l]) => { const arr = Array.isArray(D[k]) ? D[k] : null; const n = arr ? arr.filter(x => x && x.sample).length : 0; return `<button data-s="${k}" class="${k === cur ? 'on' : ''}">${l}${n ? `<small>${n} sample</small>` : ''}</button>`; }).join('')}<span class="sp" style="flex:1"></span><a class="mini" href="index.html" style="display:grid;place-items:center;margin-top:10px">View site →</a></nav><div class="mainp" id="panel"></div></div>`;
+  $('#app').innerHTML = `<div class="ad"><nav class="side"><a class="brand" href="index.html" style="font:italic 26px var(--serif);color:var(--gold)">Piousios · admin</a>${SECTIONS.map(([k,l]) => { const arr = Array.isArray(D[k]) ? D[k] : null; const n = arr ? arr.filter(x => x && x.sample).length : 0; return `<button data-s="${k}" class="${k === cur ? 'on' : ''}">${l}${n ? `<small>${n} sample</small>` : ''}</button>`; }).join('')}<span class="sp" style="flex:1"></span><a class="mini" href="index.html" style="display:grid;place-items:center;margin-top:10px">View site →</a></nav><div class="mainp" id="panel"></div></div>`;
   $$('.side button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.s; editing = null; shell(); }));
   panel();
 }
@@ -98,13 +98,14 @@ function checklist(p) {
   const samples = ['models','designers','events','jobs','castings','timeline','posts'].map(k => [k, D[k].filter(x => x.sample).length]).filter(x => x[1]);
   const tests = D.testimonials.filter(x => x.quote).length;
   p.innerHTML = `<div class="bar"><h2>Launch checklist</h2></div>
-  <div class="ck"><h3>Brand details</h3><ul>${need.map(([k,l]) => { const ok = c[k] && c[k] !== '#'; return `<li class="${ok ? 'ok' : 'todo'}">${ok ? '✓' : '○'} ${l}</li>`; }).join('')}<li class="${c.founderQuoteSample ? 'todo' : 'ok'}">${c.founderQuoteSample ? '○' : '✓'} Founder's own quote (untick "founder Quote Sample" in Brand & contact)</li><li class="${D.statsSample ? 'todo' : 'ok'}">${D.statsSample ? '○' : '✓'} Real numbers in the stats counter</li><li class="${tests ? 'ok' : 'todo'}">${tests ? '✓' : '○'} Real testimonials (${tests} added)</li><li class="${D.partners.length ? 'ok' : 'todo'}">${D.partners.length ? '✓' : '○'} Partner / sponsor logos</li><li class="${c.adminPasscode !== 'plousios2026' ? 'ok' : 'todo'}">${c.adminPasscode !== 'plousios2026' ? '✓' : '○'} Change the admin passcode</li></ul></div>
+  <div class="ck"><h3>Brand details</h3><ul>${need.map(([k,l]) => { const ok = c[k] && c[k] !== '#'; return `<li class="${ok ? 'ok' : 'todo'}">${ok ? '✓' : '○'} ${l}</li>`; }).join('')}<li class="${c.founderQuoteSample ? 'todo' : 'ok'}">${c.founderQuoteSample ? '○' : '✓'} Founder's own quote (untick "founder Quote Sample" in Brand & contact)</li><li class="${D.statsSample ? 'todo' : 'ok'}">${D.statsSample ? '○' : '✓'} Real numbers in the stats counter</li><li class="${tests ? 'ok' : 'todo'}">${tests ? '✓' : '○'} Real testimonials (${tests} added)</li><li class="${D.partners.length ? 'ok' : 'todo'}">${D.partners.length ? '✓' : '○'} Partner / sponsor logos</li><li class="${c.adminPasscode !== 'piousios2026' ? 'ok' : 'todo'}">${c.adminPasscode !== 'piousios2026' ? '✓' : '○'} Change the admin passcode</li></ul></div>
+  <div class="ck"><h3>Registrations &amp; enquiries</h3><p>Model registrations and enquiries arrive on WhatsApp (${esc(c.phone)})${c.formEndpoint ? ' and by email via your form service' : ' — connect Web3Forms in Brand &amp; contact (formEndpoint + formAccessKey) to also receive them, with photos, at ' + esc(c.email || 'your email')}. This panel edits website content; it does not store applicants.</p></div>
   <div class="ck"><h3>Sample content still on the site</h3>${samples.length ? `<ul>${samples.map(([k,n]) => `<li class="todo">○ ${n} sample ${k} — <a href="#" data-go="${k}" style="color:var(--gold)">replace</a></li>`).join('')}</ul>` : '<p class="ok">✓ None — everything is real.</p>'}</div>`;
   p.onclick = e => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); cur = a.dataset.go; shell(); } };
 }
 
 function exporter(p) {
-  const js = `/* Ploúsios Production — site content. Exported from admin on ${new Date().toLocaleString('en-IN')} */\nwindow.PP_DATA = ${JSON.stringify(D, null, 2)};\n`;
+  const js = `/* Piousios Production — site content. Exported from admin on ${new Date().toLocaleString('en-IN')} */\nwindow.PP_DATA = ${JSON.stringify(D, null, 2)};\n`;
   p.innerHTML = `<div class="bar"><h2>Publish / export</h2></div><div class="ed"><p>Your edits are saved in <b>this browser only</b>. To put them on the live website for everyone, download the new <code>data.js</code> and upload it to <code>assets/js/data.js</code> on your hosting (or send it to Alfa Solution).</p>
     <div class="btns" style="margin:18px 0"><button class="btn" id="dl">Download data.js</button><button class="btn ghost on-ivy" id="cp">Copy to clipboard</button><button class="mini red" id="rs">Discard my edits</button></div>
     <div class="fld"><label for="code">data.js</label><textarea class="code" id="code" readonly>${esc(js)}</textarea></div>

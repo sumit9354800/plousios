@@ -1,6 +1,6 @@
-# Ploúsios Production — website
+# Piousios Production — website
 
-Luxury multi-page website for Ploúsios Production (fashion, modeling, photoshoots & events).
+Luxury multi-page website for Piousios Production — Fashion, Modelling & Talent Management Agency, Delhi.
 Designed & developed by **Alfa Solution**.
 
 Plain HTML/CSS/JS — no build step, no database. Upload the whole folder to any host
@@ -9,7 +9,9 @@ Plain HTML/CSS/JS — no build step, no database. Upload the whole folder to any
 ## Files
 | File | What it is |
 |---|---|
-| `index.html` … `faq.html` | The 12 pages, plus `model.html`, `designer.html`, `post.html` (detail pages, opened as `model.html#aanya-mehra`) |
+| `index.html`, `about.html`, `services.html`, `models.html`, `events.html`, `gallery.html`, `collaborations.html`, `join.html`, `contact.html` | The 9 main pages from the brief |
+| `production.html`, `careers.html`, `testimonials.html`, `blog.html`, `faq.html` | Extra pages (photoshoot booking, castings & jobs, reviews, news, FAQ) |
+| `model.html`, `designer.html`, `post.html` | Detail pages, opened as `model.html#aanya-mehra` |
 | `assets/js/data.js` | **All content** — brand details, models, designers, events, jobs, gallery, blog, FAQ, Hindi strings |
 | `assets/js/app.js` | Renders the pages, forms, lightbox, countdowns, filters, language toggle |
 | `assets/css/style.css` | All styling (black #0B0B0B, ivory #F7F3EC, gold #C9A86A) |
@@ -18,18 +20,19 @@ Plain HTML/CSS/JS — no build step, no database. Upload the whole folder to any
 | `tools/fetch-images.sh` | Downloads all photos as WebP for self-hosting |
 
 ## Before launch — fill in
-Open `admin.html` → **Launch checklist** (default passcode `plousios2026` — change it), or edit `config` in `assets/js/data.js`:
-email, address, city, Instagram link + handle, Instagram bio, founder name/photo/quote,
+Open `admin.html` → **Launch checklist** (default passcode `piousios2026` — change it), or edit `config` in `assets/js/data.js`.
+Already filled: phone/WhatsApp, email, Delhi, Instagram, Google Maps link, logo.
+Still needed: street address (optional), founder name/photo/quote,
 YouTube, Facebook, Alfa Solution link (`creditUrl`), real stats, real testimonials, partner logos,
 past show names and milestones.
 
-Also replace `https://www.plousiosproduction.com` with the real domain in `config.siteUrl`,
+Also replace `https://www.piousiosproduction.com` with the real domain in `config.siteUrl`,
 `sitemap.xml`, `robots.txt` and the `<link rel="canonical">` / `og:url` tags of each page.
 
 ## Sample content
 The 8 female + 8 male models, 8 designers, events, jobs, castings, milestones and some blog posts
 are **samples** and show a small "Sample" tag on the site. The model and designer photos are free
-stock photos from Pexels (Pexels licence) of real people who are **not** affiliated with Ploúsios —
+stock photos from Pexels (Pexels licence) of real people who are **not** affiliated with Piousios —
 replace each with your real models (with their consent and photos) before or soon after launch:
 Admin → Models → **Replace** clears the profile so you can fill in the real one.
 Testimonials are intentionally left empty (never publish invented reviews).
@@ -46,6 +49,9 @@ Set `razorpayKey: "rzp_live_…"`. "Buy Entry Pass" then opens Razorpay Checkout
 For production, Razorpay recommends creating an Order on a server and verifying the payment
 signature — ask Alfa Solution to add a small serverless function for that. Without a key,
 "Buy Entry Pass" collects a reservation via WhatsApp.
+
+## Logo
+`assets/img/logo-140.webp` (header), `logo-420.webp` (loader, footer, hero), `icon-*.png` (favicons). Replace these files to update the logo everywhere.
 
 ## Photos & speed
 Images are lazy-loaded, responsive (`srcset`) and compressed. To self-host them as WebP:

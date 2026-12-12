@@ -1,5 +1,5 @@
 /* =====================================================================
-   PLOÚSIOS PRODUCTION — SITE CONTENT
+   PIOUSIOS PRODUCTION — SITE CONTENT
    Everything the website shows lives in this one file.
    Edit it here, or use admin.html and then "Export data.js" to replace it.
    Entries with  sample: true  show a small "Sample" tag on the live site
@@ -7,16 +7,17 @@
    ===================================================================== */
 window.PP_DATA = {
   config: {
-    brand: "Ploúsios Production",
+    brand: "Piousios Production",
+    sector: "Fashion, Modelling & Talent Management Agency",
     tagline: "Rich in Talent. Rich in Style.",
-    meaning: "Ploúsios is Greek for rich, abundant.",
-    bio: "",                       // paste the Instagram bio here
+    meaning: "",
+    bio: "A Fashion, Modelling & Talent Management Agency based in Delhi — creating genuine opportunities for models, fresh faces, designers and creative talent.",
     phone: "+91 85869 41749",
     whatsapp: "918586941749",      // digits only, with country code
-    email: "",                     // e.g. hello@plousiosproduction.com
+    email: "piousiosproduction@gmail.com",
     address: "",                   // full street address
     mapsLink: "https://share.google/aZ80MJKJ1SnWRJQu1", // Google Business / Maps listing
-    city: "",                      // e.g. "New Delhi" — used in SEO text
+    city: "Delhi",                      // e.g. "New Delhi" — used in SEO text
     officeHours: "Mon – Sat, 10:00 am – 7:00 pm",
     instagram: "https://www.instagram.com/piousiosproduction/", // full link, e.g. https://www.instagram.com/yourhandle
     instagramHandle: "@piousiosproduction",
@@ -25,19 +26,34 @@ window.PP_DATA = {
     founderName: "",               // e.g. "Riya Sharma"
     founderTitle: "Founder & Creative Director",
     founderPhoto: "",              // path or URL to the founder's photo
-    founderQuote: "Talent is everywhere in India. Our work is to give it a stage worthy of it — and to make sure every person who walks our ramp leaves richer in confidence, craft and opportunity.",
+    founderQuote: "Talent is everywhere. What young models and designers often lack is the right platform, honest guidance and genuine opportunities — that is exactly what we built Piousios Production to give them.",
     founderQuoteSample: true,
     creditName: "Alfa Solution",
-    creditUrl: "https://www.alfasolution.net/",                // Alfa Solution website or Instagram link
-    siteUrl: "https://www.plousiosproduction.com",
+    creditUrl: "#",                // Alfa Solution website or Instagram link
+    siteUrl: "https://www.piousiosproduction.com",
     heroVideo: "",                 // optional: path to an .mp4 runway clip (e.g. assets/video/hero.mp4)
     imageMode: "pexels",           // "pexels" (hotlinked) or "local" (after running tools/fetch-images.sh)
     formEndpoint: "",              // e.g. https://api.web3forms.com/submit  (sends every form to email)
     formAccessKey: "",             // Web3Forms access key (free) — see README
     razorpayKey: "",               // rzp_live_xxx — enables online entry-pass payments
-    adminPasscode: "plousios2026",
+    adminPasscode: "piousios2026",
     showSampleTags: true
   },
+
+  services: [
+    { id:"talent", title:"Model & Talent Management", img:35542188, intro:"From your first registration to regular assignments — we build, promote and manage your modelling career.",
+      items:["Fresh face model registrations","Professional model management","Model profile promotion","Modelling assignments and project referrals"], cta:"Register as a model", link:"join.html" },
+    { id:"portfolio", title:"Portfolio & Photoshoots", img:3779072, intro:"Portfolios and shoots produced with professional photographers, stylists and makeup artists.",
+      items:["Professional modelling portfolios","Fashion and editorial shoots","Brand and advertising shoots","Music album and promotional shoots"], cta:"Book a shoot", link:"production.html#book" },
+    { id:"shows", title:"Fashion Shows & Events", img:13057832, intro:"Real ramp experience in front of designers, brands and audiences.",
+      items:["Fashion show participation","Runway and ramp walk opportunities","Showstopper opportunities","Designer showcases and fashion events"], cta:"See upcoming shows", link:"events.html" },
+    { id:"collabs", title:"Brand & Designer Collaborations", img:9853308, intro:"We connect designers, brands and boutiques with the right faces for their collections and campaigns.",
+      items:["Designer collaborations","Brand campaigns and promotional shoots","Boutique and fashion store promotions","Model and designer collaborations"], cta:"Collaborate with us", link:"collaborations.html#enquire" },
+    { id:"music", title:"Music Videos & Entertainment", img:7780109, intro:"Opportunities beyond fashion — music videos, artist projects and acting.",
+      items:["Music video opportunities","Artist and production collaborations","Acting and entertainment project referrals"], cta:"Get considered", link:"join.html" },
+    { id:"grooming", title:"Grooming & Industry Guidance", img:11388583, intro:"Learn the craft — and learn to spot the fakes — before you step into the industry.",
+      items:["Online grooming classes","Ramp walk training and guidance","Model profile development","Industry awareness and scam prevention guidance"], cta:"Ask about grooming classes", link:"wa:Hello Piousios Production! I would like to know about your online grooming classes." }
+  ],
 
   stats: [
     { n: 25,  label: "Shows" },
@@ -96,9 +112,9 @@ window.PP_DATA = {
   ],
 
   events: [
-    { id:"plousios-fashion-week-s1", title:"Ploúsios Fashion Week — Season 1", type:"Fashion show", date:"2027-02-20T18:00:00+05:30", venue:"Venue to be announced", city:"", poster:13057832, price:999, upcoming:true,
+    { id:"piousios-fashion-week-s1", title:"Piousios Fashion Week — Season 1", type:"Fashion show", date:"2027-02-20T18:00:00+05:30", venue:"Venue to be announced", city:"", poster:13057832, price:999, upcoming:true,
       blurb:"Two nights, twelve designers, eighty models. Indian couture on night one, Western eveningwear on night two.", sample:true },
-    { id:"mr-miss-mrs-plousios-2027", title:"Mr, Miss & Mrs Ploúsios 2027", type:"Beauty pageant", date:"2027-04-11T17:00:00+05:30", venue:"Venue to be announced", city:"", poster:19921434, price:499, upcoming:true,
+    { id:"mr-miss-mrs-piousios-2027", title:"Mr, Miss & Mrs Piousios 2027", type:"Beauty pageant", date:"2027-04-11T17:00:00+05:30", venue:"Venue to be announced", city:"", poster:19921434, price:499, upcoming:true,
       blurb:"Auditions, three weeks of grooming and runway training, and a grand finale judged by industry names.", sample:true },
     { id:"winter-couture-nights", title:"Winter Couture Nights", type:"Designer showcase", date:"2026-11-15T18:00:00+05:30", venue:"", city:"", poster:12850125, upcoming:false,
       gallery:[12850125,12850123,17503286,13162252,13192083,2263435], blurb:"Bridal and festive collections from emerging Indian labels.", sample:true },
@@ -121,10 +137,10 @@ window.PP_DATA = {
   ],
 
   castings: [
-    { date:"2027-01-10", title:"Open casting — Fashion Week S1 (women)", place:"Ploúsios studio", sample:true },
-    { date:"2027-01-11", title:"Open casting — Fashion Week S1 (men)", place:"Ploúsios studio", sample:true },
-    { date:"2027-01-24", title:"Kids & teens portfolio day", place:"Ploúsios studio", sample:true },
-    { date:"2027-02-07", title:"Mr, Miss & Mrs Ploúsios auditions", place:"To be announced", sample:true }
+    { date:"2027-01-10", title:"Open casting — Fashion Week S1 (women)", place:"Piousios studio", sample:true },
+    { date:"2027-01-11", title:"Open casting — Fashion Week S1 (men)", place:"Piousios studio", sample:true },
+    { date:"2027-01-24", title:"Kids & teens portfolio day", place:"Piousios studio", sample:true },
+    { date:"2027-02-07", title:"Mr, Miss & Mrs Piousios auditions", place:"To be announced", sample:true }
   ],
 
   gallery: [
@@ -152,17 +168,17 @@ window.PP_DATA = {
   partners: [], /* e.g. { name:"Brand", logo:"assets/img/partners/brand.svg", url:"https://..." } */
 
   timeline: [
-    { year:"2022", text:"Ploúsios Production founded with a single studio and a roster of twelve new faces.", sample:true },
+    { year:"2022", text:"Piousios Production founded with a single studio and a roster of twelve new faces.", sample:true },
     { year:"2023", text:"First independent runway show and our first designer showcase.", sample:true },
     { year:"2024", text:"Expanded into ad films, e-commerce shoots and college fest productions.", sample:true },
-    { year:"2025", text:"Launched the Mr, Miss & Mrs Ploúsios pageant.", sample:true },
+    { year:"2025", text:"Launched the Mr, Miss & Mrs Piousios pageant.", sample:true },
     { year:"2026", text:"Two seasons of runway nights and a growing roster across India.", sample:true }
   ],
 
   posts: [
-    { id:"fashion-week-s1-casting-call", title:"Casting call: Ploúsios Fashion Week — Season 1", cat:"Castings", date:"2026-12-08", img:13057832, sample:true,
+    { id:"fashion-week-s1-casting-call", title:"Casting call: Piousios Fashion Week — Season 1", cat:"Castings", date:"2026-12-08", img:13057832, sample:true,
       excerpt:"We are casting women and men, 5'5\" and above, for two nights of Indian couture and Western eveningwear.",
-      body:"<p>Registrations are open for Season 1 of Ploúsios Fashion Week. We are looking for women and men who are confident, coachable and comfortable on a runway — previous experience helps, but new faces are welcome.</p><p><strong>What to send:</strong> a clear headshot, a full-length photo and a side profile, all in natural light with minimal makeup. Add your height, city and Instagram link.</p><p>Shortlisted applicants are invited to an in-person audition and a runway workshop. There is no fee to apply or to audition.</p>" },
+      body:"<p>Registrations are open for Season 1 of Piousios Fashion Week. We are looking for women and men who are confident, coachable and comfortable on a runway — previous experience helps, but new faces are welcome.</p><p><strong>What to send:</strong> a clear headshot, a full-length photo and a side profile, all in natural light with minimal makeup. Add your height, city and Instagram link.</p><p>Shortlisted applicants are invited to an in-person audition and a runway workshop. There is no fee to apply or to audition.</p>" },
     { id:"portfolio-checklist", title:"Your first modeling portfolio: a 10-shot checklist", cat:"Modeling tips", date:"2026-11-20", img:3779072,
       excerpt:"What casting directors actually look for, and the ten frames every new face should have.",
       body:"<p>A portfolio is a sales tool, not an album. Casting directors flip through in seconds, so every frame needs a reason to be there.</p><ul><li><strong>Clean headshot</strong> — natural light, little makeup, hair off the face.</li><li><strong>Full-length polaroid</strong> — fitted plain clothes so your proportions read clearly.</li><li><strong>Side profile</strong> — head and full body.</li><li><strong>Smile and no-smile</strong> — show range.</li><li><strong>One Indian ethnic look</strong> — saree, lehenga or sherwani.</li><li><strong>One Western formal look</strong> — gown or suit.</li><li><strong>One casual lifestyle frame.</strong></li><li><strong>One movement shot</strong> — walking or turning.</li><li><strong>One editorial frame</strong> — stronger light and styling.</li><li><strong>A short video</strong> — a 15-second walk and turn.</li></ul><p>Update it every six months, and keep your measurements current — they matter more than you think.</p>" },
@@ -175,18 +191,20 @@ window.PP_DATA = {
   ],
 
   faqs: [
-    { q:"How do I become a model with Ploúsios?", a:"Fill in the Become a Model form on the Models page with three clear photos — headshot, full-length and side profile. Our casting team reviews every application and contacts shortlisted applicants on WhatsApp for an audition." },
+    { q:"How do I become a model with Piousios?", a:"Fill in the Become a Model form on the Models page with three clear photos — headshot, full-length and side profile. Our casting team reviews every application and contacts shortlisted applicants on WhatsApp for an audition." },
     { q:"Is there any fee to apply?", a:"No. We never charge for applications, auditions or job listings. Portfolio shoots, runway training and grooming are separate optional services, and you are never required to buy them to be considered." },
     { q:"What is the minimum age?", a:"Kids can register from age 3 with a parent or guardian. Applicants under 18 need written guardian consent, and a guardian must be present at every shoot and show." },
     { q:"How do I book a shoot?", a:"Use the booking form on the Photoshoots page or message us on WhatsApp with your date, city and the kind of shoot you need. We reply with a quote and a shoot plan." },
     { q:"How can designers participate in shows?", a:"Send your collection through the Showcase Your Collection form on the Designers page. We review lookbooks for every upcoming show and share participation details with selected designers." },
+    { q:"How do I know a message or offer is really from Piousios Production?", a:"Our only official Instagram is @piousiosproduction, our number is +91 85869 41749 and our email is piousiosproduction@gmail.com. If anyone contacts you in our name from another account or number, verify with us on WhatsApp before you pay, share photos or travel anywhere." },
+    { q:"Do you offer grooming and ramp walk training?", a:"Yes. We run online grooming classes and ramp walk guidance, along with profile development and industry-awareness sessions. Message us on WhatsApp for the next batch." },
     { q:"Do you organise events outside your city?", a:"Yes. We produce fashion shows, pageants, launches and college fests across India. Share your event details through the enquiry form and we will plan logistics with you." }
   ],
 
   /* Hindi strings for the language toggle (English is the default). */
   hi: {
     "Home":"होम","About":"हमारे बारे में","Models":"मॉडल्स","Shows & Events":"शो और इवेंट्स","Photoshoots":"फ़ोटोशूट","Designers":"डिज़ाइनर्स","Careers":"करियर","Gallery":"गैलरी","Testimonials":"प्रशंसापत्र","Blog":"ब्लॉग","Contact":"संपर्क","FAQ":"सवाल-जवाब",
-    "Book Now":"अभी बुक करें","Book a Shoot":"शूट बुक करें","Join Us as Model / Designer":"मॉडल / डिज़ाइनर के रूप में जुड़ें",
+    "Book Now":"अभी बुक करें","Services":"सेवाएँ","Our Services":"हमारी सेवाएँ","Join Us":"हमसे जुड़ें","Register as a model":"मॉडल रजिस्ट्रेशन करें","Collaborations":"सहयोग","Castings & Jobs":"कास्टिंग और नौकरियाँ","Book a Shoot":"शूट बुक करें","Join Us as Model / Designer":"मॉडल / डिज़ाइनर के रूप में जुड़ें",
     "Where Talent Meets the Spotlight":"जहाँ प्रतिभा मिलती है रोशनी से","Rich in Talent. Rich in Style.":"प्रतिभा में समृद्ध। अंदाज़ में समृद्ध।",
     "Ready to walk the ramp?":"रैंप पर चलने के लिए तैयार?","Apply now":"अभी आवेदन करें","Send enquiry":"पूछताछ भेजें","Submit application":"आवेदन भेजें",
     "Female Models":"महिला मॉडल्स","Male Models":"पुरुष मॉडल्स","Upcoming event":"आगामी इवेंट","Latest work":"हमारा ताज़ा काम",
