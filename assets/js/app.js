@@ -195,9 +195,7 @@ P.home = () => {
 
   <section class="band dark"><div class="wrap">${head('Portfolio', `${t('Latest work')}`, `<a class="link" href="gallery.html">Full gallery ${I.arr}</a>`)}
     <div class="mas" data-lbg>${D.gallery.slice(0, 8).map(g => `<a class="it hov" data-lb="${esc(g.img)}" href="#" aria-label="Open photo">${img(g.img, { cap:CAT[g.cat] || g.cat })}</a>`).join('')}</div>
-    <div style="margin-top:clamp(56px,7vw,96px)" class="center"><p class="kick">On Instagram</p><h3 style="font-size:clamp(30px,5vw,48px)"><a href="${esc(ig)}" rel="noopener" class="igh">${esc(C.instagramHandle || 'Follow us')}</a></h3><p class="mut" style="margin-bottom:24px">Castings, ramp moments, shoots and behind the scenes — follow for every new opportunity.</p></div>
-    <div class="ig" id="igfeed">${D.gallery.slice(8, 14).map(g => `<a href="${esc(ig)}" rel="noopener" aria-label="Open Instagram">${img(g.img, { cls:'sq', w:400, cap:'Instagram' })}</a>`).join('')}</div>
-    <div class="center" style="margin-top:28px"><a class="btn ghost" href="${esc(ig)}" rel="noopener">${I.ig.replace('<svg','<svg width="18" height="18"')} Follow ${esc(C.instagramHandle || 'us')}</a></div></div></section>
+    <div style="margin-top:clamp(56px,7vw,96px)" id="instagram">${igSection()}</div></div></section>
 
   <section class="band"><div class="wrap">${head('Kind words', 'What our <em>people</em> say', rnav('tm'))}
     <div class="rail" id="tm" style="grid-auto-columns:min(84vw,380px)">${D.testimonials.map(tCard).join('')}</div></div></section>
@@ -206,6 +204,13 @@ P.home = () => {
     <div class="logos" style="margin-top:20px">${D.partners.length ? D.partners.map(p => `<a href="${esc(p.url || '#')}" rel="noopener"><img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy"></a>`).join('') : Array.from({ length:6 }, () => `<a href="collaborations.html#enquire">Your brand here</a>`).join('')}</div></div></section>
 
   <section class="cta band">${img(19921434, { w:1600, par:1, sizes:'100vw', cap:'' })}<div class="wrap"><p class="kick" style="justify-content:center">Registrations open</p><h2>${t('Ready to walk the ramp?')}<br><em>${t('Apply now')}.</em></h2><p class="lead" style="margin-inline:auto;color:rgba(247,243,236,.8)">Fresh faces, professional models, designers and makeup artists — register once and hear about every genuine opportunity.</p><div class="btns"><a class="btn" href="join.html">${t('Register as a model')}</a><a class="btn ghost" href="collaborations.html#enquire">Designer / brand enquiry</a></div></div></section>`;
+};
+const igSection = (dark = true) => {
+  const posts = (D.instagram || []).filter(p => p && p.url);
+  const tiles = posts.length ? `<div class="rail igrail" id="igr">${posts.map(p => { const u = esc(String(p.url).split('?')[0].replace(/\/?$/, '/')); return `<div class="igpost"><blockquote class="instagram-media" data-instgrm-permalink="${u}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14"><a class="igfb" href="${u}" rel="noopener">${I.ig}<b>View this post on Instagram</b><span>${esc(p.by || C.instagramHandle)}</span></a></blockquote></div>`; }).join('')}</div>`
+    : `<div class="ig">${D.gallery.slice(8, 14).map(g => `<a href="${esc(ig)}" rel="noopener" aria-label="Open Instagram">${img(g.img, { cls:'sq', w:400, cap:'Instagram' })}</a>`).join('')}</div>`;
+  return `<div class="head" style="margin-bottom:28px"><div><p class="kick">On Instagram</p><h2><a href="${esc(ig)}" rel="noopener" class="igh">${esc(C.instagramHandle || 'Follow us')}</a></h2><p class="mut" style="margin:6px 0 0;max-width:52ch">Castings, ramp moments, shoots and behind the scenes — follow for every new opportunity.</p></div>${posts.length > 1 ? rnav('igr') : ''}</div>${tiles}
+    <div class="btns" style="margin-top:28px"><a class="btn${dark ? ' ghost' : ''}" href="${esc(ig)}" rel="noopener">${I.ig.replace('<svg','<svg width="18" height="18"')} Follow ${esc(C.instagramHandle || 'us')}</a></div>`;
 };
 const tCard = x => x.quote ? `<figure class="tcard" style="margin:0"><div class="role">${esc(x.role)}</div><blockquote class="q" style="margin:0">“${esc(x.quote)}”</blockquote><figcaption style="margin-top:auto"><b>${esc(x.name)}</b></figcaption>${x.video ? `<a class="link" href="${esc(x.video)}" rel="noopener">Watch video ${I.arr}</a>` : ''}</figure>`
   : `<figure class="tcard empty" style="margin:0"><div class="role">${esc(x.role)}</div><p class="q">A ${esc(x.role.toLowerCase())} review will appear here.</p><a class="link" style="margin-top:auto" href="testimonials.html#share">Worked with us? Share yours ${I.arr}</a></figure>`;
@@ -339,7 +344,8 @@ P.gallery = () => `
   ${phero('The <em>gallery</em>', 'Gallery', 12850125)}
   <section class="band"><div class="wrap"><div class="chips" id="gf">${[['all','All'],['shows','Shows'],['shoots','Shoots'],['models','Models'],['designers','Designers'],['events','Events'],['bts','Behind the Scenes']].map(([v,l],i) => `<button class="chip${i ? '' : ' on'}" data-f="${v}">${l}</button>`).join('')}</div>
     <div class="mas" data-lbg id="gal">${D.gallery.map(g => `<a class="it hov" data-lb="${esc(g.img)}" data-tags="${g.cat}" href="#" aria-label="Open photo">${img(g.img, { cap:CAT[g.cat] || g.cat })}</a>`).join('')}</div></div></section>
-  <section class="band dark"><div class="wrap">${head('Film', 'Video <em>highlights</em>')}<div class="grid g3">${D.videos.map(v => `<a class="vid hov" href="${esc(v.url || ig)}" rel="noopener">${img(v.poster, { cls:'wide', cap:v.title })}<span class="play">${I.play}</span><h4 style="margin-top:12px">${esc(v.title)}</h4></a>`).join('')}</div></div></section>`;
+  <section class="band dark"><div class="wrap">${head('Film', 'Video <em>highlights</em>')}<div class="grid g3">${D.videos.map(v => `<a class="vid hov" href="${esc(v.url || ig)}" rel="noopener">${img(v.poster, { cls:'wide', cap:v.title })}<span class="play">${I.play}</span><h4 style="margin-top:12px">${esc(v.title)}</h4></a>`).join('')}</div></div></section>
+  <section class="band" id="instagram"><div class="wrap">${igSection(false)}</div></section>`;
 
 P.testimonials = () => `
   ${phero('Kind <em>words</em>', 'Testimonials', 13192083)}
@@ -461,6 +467,8 @@ function behaviours() {
   addEventListener('scroll', solid, { passive:true }); solid();
   $('#burger').addEventListener('click', e => { const o = $('#menu').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; solid(); });
   $('#lang').addEventListener('click', () => { try { localStorage.setItem('pp_lang', LANG === 'hi' ? 'en' : 'hi'); } catch (e) {} location.reload(); });
+  // Instagram embeds
+  if ($('.instagram-media')) { const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; s.onload = () => { try { window.instgrm.Embeds.process(); } catch (e) {} }; document.body.appendChild(s); }
   // scroll progress
   document.body.insertAdjacentHTML('beforeend', '<div id="prog" aria-hidden="true"></div>');
   const pr = $('#prog'); const prog = () => { const m = document.documentElement.scrollHeight - innerHeight; pr.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; };

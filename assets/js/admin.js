@@ -11,8 +11,8 @@ const LONG = ['body','bio','blurb','quote','excerpt','a','text','founderQuote','
 const thumb = v => !v ? '' : /^\d+$/.test(String(v)) ? `https://images.pexels.com/photos/${v}/pexels-photo-${v}.jpeg?auto=compress&cs=tinysrgb&w=120` : String(v);
 const SECTIONS = [
   ['checklist','Launch checklist'],['config','Brand & contact'],['services','Services'],['stats','Stats counter'],['models','Models'],['designers','Designers'],['events','Events'],['jobs','Jobs'],['castings','Castings'],
-  ['gallery','Gallery'],['videos','Videos'],['testimonials','Testimonials'],['partners','Partners'],['team','Team'],['timeline','Timeline'],['posts','Blog'],['faqs','FAQ'],['export','Publish / export']];
-const TITLE = x => x.name || x.title || x.role || x.q || x.label || x.year || (x.img ? `Photo ${x.img} · ${x.cat}` : '') || 'Untitled';
+  ['gallery','Gallery'],['videos','Videos'],['testimonials','Testimonials'],['instagram','Instagram posts'],['partners','Partners'],['team','Team'],['timeline','Timeline'],['posts','Blog'],['faqs','FAQ'],['export','Publish / export']];
+const TITLE = x => x.by && x.url ? `${x.by} · ${x.url.replace(/^https?:\/\/(www\.)?instagram\.com/, '')}` : x.name || x.title || x.role || x.q || x.label || x.year || (x.img ? `Photo ${x.img} · ${x.cat}` : '') || 'Untitled';
 let cur = 'checklist', editing = null;
 
 function toast(m) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 2600); }
@@ -63,6 +63,7 @@ function blank(arr) {
   if ('sample' in o) o.sample = false; if ('id' in o) o.id = '';
   if (cur === 'gallery' && !proto.img) Object.assign(o, { img:'', cat:'shows' });
   if (cur === 'partners') Object.assign(o, { name:'', logo:'', url:'' });
+  if (cur === 'instagram') Object.assign(o, { url:'', by:D.config.instagramHandle || '' });
   return o;
 }
 

@@ -66,9 +66,10 @@ go to **Publish / export → Download data.js** and upload it over `assets/js/da
 If the team needs several people editing live without uploading files, move content to a
 headless CMS (e.g. Decap CMS on Netlify) — data.js is already structured for it.
 
-## Instagram feed
-The homepage shows 6 tiles linking to the Instagram profile. For a live feed, paste a widget
-(Behold, SnapWidget or Elfsight) in place of `<div id="igfeed">` in `app.js`.
+## Instagram posts
+The homepage and Gallery page show real Instagram posts (official Instagram embeds). To add or change
+posts: admin → **Instagram posts** → Add new, and paste the post or reel link (Instagram → ⋯ → Copy link).
+No widget or API key needed. Want a fully automatic feed instead? Use a widget such as Behold or Elfsight.
 
 ## Hindi
 The हिं button switches navigation, buttons and key headings to Hindi. Add more strings in `data.js → hi`.

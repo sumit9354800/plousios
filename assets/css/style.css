@@ -438,3 +438,15 @@ body.leaving #main,body.leaving .ftr{opacity:0;transform:translateY(-8px);transi
 .fld label.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--gold)}
 .founder-ph{background:radial-gradient(70% 60% at 50% 40%,#2a2117,#0a0a0a 75%)}
 .chips a.chip{white-space:nowrap}
+/* Instagram embeds */
+.igrail{grid-auto-columns:min(86vw,340px);align-items:start}
+@media(min-width:760px){.igrail{grid-auto-columns:340px}}
+.igpost{min-width:0}
+.igpost .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:540px;background:#fff;border-radius:4px!important;overflow:hidden}
+.igpost iframe{border-radius:4px!important;min-width:0!important;width:100%!important}
+.igfb{aspect-ratio:4/5;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:24px;background:radial-gradient(80% 60% at 70% 20%,#3a2c18,transparent 60%),linear-gradient(165deg,#1d1914,#0a0a0a);color:var(--ivy);border:1px solid rgba(207,163,82,.35)}
+.igfb svg{width:44px;height:44px;color:var(--gold)}
+.igfb b{font:italic 500 22px/1.2 var(--serif)}
+.igfb span{font-size:13px;letter-spacing:.12em;color:var(--gold)}
+.igfb:hover b{color:var(--gold2)}
+.band:not(.dark) .igh{background:linear-gradient(100deg,#A97E2F,#CFA352,#A97E2F);-webkit-background-clip:text;background-clip:text}

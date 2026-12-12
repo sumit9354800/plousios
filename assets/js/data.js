@@ -165,6 +165,14 @@ window.PP_DATA = {
     { name:"", role:"Sponsor", quote:"", video:"" }
   ],
 
+  /* Instagram posts shown on the website — paste any post or reel link (Instagram → ⋯ → Copy link) */
+  instagram: [
+    { url:"https://www.instagram.com/p/Dga0_nak-tc/", by:"@piousiosproduction" },
+    { url:"https://www.instagram.com/p/Dgayx8hk2ZL/", by:"@piousiosproduction" },
+    { url:"https://www.instagram.com/p/DaXavh_GvSF/", by:"@piousiosproduction" },
+    { url:"https://www.instagram.com/p/DYmQNm8Exhe/", by:"@shivay.7" }
+  ],
+
   partners: [], /* e.g. { name:"Brand", logo:"assets/img/partners/brand.svg", url:"https://..." } */
 
   timeline: [
